@@ -1,24 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { Routes, Route, BrowserRouter } from 'react-router-dom';
+import Sidebar from './Siderbar';
+import ReactPage1 from './pages/ReactPage1';
+import ReactPage2 from './pages/ReactPage2';
+import AngularPage1 from './pages/AngularPage1';
+import AngularPage2 from './pages/AngularPage2';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+     <BrowserRouter>
+      <div style={{ display: 'flex' }}>
+        <Sidebar />
+        <div style={{ padding: '20px', flex: 1 }}>
+          <Routes>
+            <Route path="/page1" element={<ReactPage1 />} />
+            <Route path="/page2" element={<ReactPage2 />} />
+            <Route path="/angular1" element={<AngularPage1 />} />
+            <Route path="/angular2" element={<AngularPage2 />} />
+          </Routes>
+        </div>
+      </div>
+     </BrowserRouter>
   );
 }
 
